@@ -1,0 +1,22 @@
+# Secrets & configuration locale
+.env
+
+# Données téléchargées / intermédiaires (régénérables)
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Éditeurs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# NB : docs/index.html est VOLONTAIREMENT versionné (publié par GitHub Pages)

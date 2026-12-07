@@ -1,0 +1,122 @@
+# =============================================================================
+# Atlas Supply — RFM, Pareto 80/20 & Churn
+#   docker compose up -d --build
+#   → PostgreSQL (entrepôt) + pipeline ETL/ML + Metabase provisionné automatiquement
+#   Metabase : http://localhost:3000  (identifiants : voir .env / README)
+# =============================================================================
+name: atlas-supply
+
+x-db-env: &db-env
+  POSTGRES_USER: ${POSTGRES_USER:-atlas}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atlas_secret}
+  POSTGRES_DB: ${POSTGRES_DB:-atlas_dw}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+
+services:
+  # ---------------------------------------------------------------------------
+  # Entrepôt analytique + base applicative de Metabase
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:15
+    container_name: atlas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atlas_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-atlas_dw}
+      TZ: Europe/Paris
+    ports:
+      - "${POSTGRES_EXPOSED_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/00_create_metabase_db.sql:/docker-entrypoint-initdb.d/00_create_metabase_db.sql:ro
+      - ./sql/init_schema.sql:/docker-entrypoint-initdb.d/01_init_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ---------------------------------------------------------------------------
+  # Pipeline ETL & Data Science (s'exécute puis s'arrête)
+  # ---------------------------------------------------------------------------
+  etl-worker:
+    build: ./etl
+    image: atlas-supply-etl:latest
+    container_name: atlas-etl
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *db-env
+      DATA_SOURCE: ${DATA_SOURCE:-synthetic}
+      SYNTH_N_CLIENTS: ${SYNTH_N_CLIENTS:-500}
+      SYNTH_N_TRANSACTIONS: ${SYNTH_N_TRANSACTIONS:-15000}
+      SYNTH_END_DATE: ${SYNTH_END_DATE:-2026-11-30}
+      SYNTH_SEED: ${SYNTH_SEED:-42}
+      UCI_URL: ${UCI_URL:-https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip}
+      DOWNLOAD_TIMEOUT: ${DOWNLOAD_TIMEOUT:-60}
+      CHURN_HORIZON_DAYS: ${CHURN_HORIZON_DAYS:-90}
+      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-}
+    volumes:
+      - ./sql:/app/sql:ro
+      - ./docs:/app/docs
+      - ./data:/app/data
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  # Metabase (configuration stockée dans PostgreSQL → persistante)
+  # ---------------------------------------------------------------------------
+  metabase:
+    image: metabase/metabase:${METABASE_VERSION:-latest}
+    container_name: atlas-metabase
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase_app
+      MB_DB_PORT: 5432
+      MB_DB_USER: ${POSTGRES_USER:-atlas}
+      MB_DB_PASS: ${POSTGRES_PASSWORD:-atlas_secret}
+      MB_DB_HOST: postgres
+      MB_SITE_LOCALE: fr
+      JAVA_TIMEZONE: Europe/Paris
+    ports:
+      - "${METABASE_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail -s http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # Provisioning Metabase « as code » : admin, base, questions SQL, dashboard
+  # ---------------------------------------------------------------------------
+  metabase-init:
+    build: ./etl                      # même image que etl-worker (cache Docker partagé)
+    image: atlas-supply-etl:latest
+    container_name: atlas-metabase-init
+    depends_on:
+      etl-worker:
+        condition: service_completed_successfully
+      metabase:
+        condition: service_healthy
+    environment:
+      <<: *db-env
+      MB_URL: http://metabase:3000
+      MB_PUBLIC_URL: http://localhost:${METABASE_PORT:-3000}
+      MB_ADMIN_EMAIL: ${MB_ADMIN_EMAIL:-admin@atlas-supply.local}
+      MB_ADMIN_PASSWORD: ${MB_ADMIN_PASSWORD:-AtlasSupply2026!}
+      MB_FORCE_RECREATE: ${MB_FORCE_RECREATE:-false}
+      MB_ENABLE_PUBLIC_LINK: ${MB_ENABLE_PUBLIC_LINK:-true}
+    volumes:
+      - ./sql:/app/sql:ro
+    command: ["python", "setup_metabase.py"]
+    restart: "no"
+
+volumes:
+  pg_data:
