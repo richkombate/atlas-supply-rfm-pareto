@@ -1,8 +1,8 @@
-<div align="center">
+﻿<div align="center">
 
-# Atlas Supply — Pilotage Valeur Client, Pareto 80/20 & Rétention
+# Atlas Supply â€” Pilotage Valeur Client, Pareto 80/20 & RÃ©tention
 
-**Segmentation RFM · Analyse Pareto / Lorenz · Prédiction du churn · Plan d'action commercial**
+**Segmentation RFM Â· Analyse Pareto / Lorenz Â· PrÃ©diction du churn Â· Plan d'action commercial**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql&logoColor=white)
@@ -11,76 +11,76 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-RandomForest-F7931E?logo=scikitlearn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-GitHub%20Pages-3F4F75?logo=plotly&logoColor=white)
 
-[**▶ Voir le tableau de bord en ligne**](https://VOTRE-COMPTE.github.io/atlas-supply-rfm-pareto/) ·
-[Démarrage en 1 commande](#-démarrage-rapide) ·
-[Méthodologie](#-méthodologie) ·
-[Publier sur GitHub Pages](#-publier-la-démo-sur-github-pages)
+[**â–¶ Voir le tableau de bord en ligne**](https://richkombate.github.io/atlas-supply-rfm-pareto/) Â·
+[DÃ©marrage en 1 commande](#-dÃ©marrage-rapide) Â·
+[MÃ©thodologie](#-mÃ©thodologie) Â·
+[Publier sur GitHub Pages](#-publier-la-dÃ©mo-sur-github-pages)
 
 </div>
 
 ---
 
-## 🎯 Contexte
+## ðŸŽ¯ Contexte
 
-**Atlas Supply** est un distributeur fictif B2B/B2C (fournitures, informatique, EPI, emballage…) présent en
+**Atlas Supply** est un distributeur fictif B2B/B2C (fournitures, informatique, EPI, emballageâ€¦) prÃ©sent en
 Europe et en Afrique de l'Ouest. La direction pose trois questions :
 
-| # | Question stratégique | Réponse apportée |
+| # | Question stratÃ©gique | RÃ©ponse apportÃ©e |
 |---|---|---|
 | 1 | **Qui sont les 20 % de clients qui font 80 % du CA et de la marge ?** | Courbe de Lorenz CA & marge, flag `est_top_20_pareto`, Top 15 des comptes |
-| 2 | **Comment se répartissent les clients selon leur comportement d'achat ?** | Scores RFM 1-5 → 7 segments métier, matrice Récence × Fréquence |
-| 3 | **Quels clients rentables décrochent, et que faire ?** | Modèle de churn (RandomForest), `ratio_retard`, raison principale, action et priorité par client |
+| 2 | **Comment se rÃ©partissent les clients selon leur comportement d'achat ?** | Scores RFM 1-5 â†’ 7 segments mÃ©tier, matrice RÃ©cence Ã— FrÃ©quence |
+| 3 | **Quels clients rentables dÃ©crochent, et que faire ?** | ModÃ¨le de churn (RandomForest), `ratio_retard`, raison principale, action et prioritÃ© par client |
 
-Le projet est livré sous deux formes :
+Le projet est livrÃ© sous deux formes :
 
-- **Stack locale complète** (`docker compose up`) : PostgreSQL + pipeline Python + **Metabase avec dashboard
-  déjà construit** (provisionné par API au premier démarrage).
-- **Démo statique** (`docs/index.html`) : les mêmes graphiques en Plotly, publiés par **GitHub Pages** —
+- **Stack locale complÃ¨te** (`docker compose up`) : PostgreSQL + pipeline Python + **Metabase avec dashboard
+  dÃ©jÃ  construit** (provisionnÃ© par API au premier dÃ©marrage).
+- **DÃ©mo statique** (`docs/index.html`) : les mÃªmes graphiques en Plotly, publiÃ©s par **GitHub Pages** â€”
   consultables par n'importe qui, sans Docker.
 
-## 👀 Aperçu
+## ðŸ‘€ AperÃ§u
 
-![Aperçu du rapport — KPIs et analyse Pareto](docs/assets/apercu_kpis_pareto.png)
-![Aperçu du rapport — segmentation RFM](docs/assets/apercu_rfm.png)
+![AperÃ§u du rapport â€” KPIs et analyse Pareto](docs/assets/apercu_kpis_pareto.png)
+![AperÃ§u du rapport â€” segmentation RFM](docs/assets/apercu_rfm.png)
 
-## 📌 Résultats clés (jeu synthétique par défaut, seed 42)
+## ðŸ“Œ RÃ©sultats clÃ©s (jeu synthÃ©tique par dÃ©faut, seed 42)
 
 | Indicateur | Valeur |
 |---|---|
-| CA total / marge brute (24 mois) | **10,27 M€** / **2,28 M€** (22,2 %) |
-| Part du CA réalisée par le Top 20 % des clients | **72,2 %** (68,1 % de la marge) |
-| Clients *Champions* | **116** sur 500 — 64 % du CA |
-| CA à risque (clients *À risque de départ*, score M ≥ 3, CA 12 mois) | **513 k€** sur 43 comptes |
-| Clients en alerte churn | **124**, dont 37 critiques et 9 actions P1 « appel sous 48 h » |
-| Modèle de churn — validation temporelle | **AUC 0,88** · précision moyenne 0,75 · 84 % de vrais churners dans le top 10 % des scores |
+| CA total / marge brute (24 mois) | **10,27 Mâ‚¬** / **2,28 Mâ‚¬** (22,2 %) |
+| Part du CA rÃ©alisÃ©e par le Top 20 % des clients | **72,2 %** (68,1 % de la marge) |
+| Clients *Champions* | **116** sur 500 â€” 64 % du CA |
+| CA Ã  risque (clients *Ã€ risque de dÃ©part*, score M â‰¥ 3, CA 12 mois) | **513 kâ‚¬** sur 43 comptes |
+| Clients en alerte churn | **124**, dont 37 critiques et 9 actions P1 Â« appel sous 48 h Â» |
+| ModÃ¨le de churn â€” validation temporelle | **AUC 0,88** Â· prÃ©cision moyenne 0,75 Â· 84 % de vrais churners dans le top 10 % des scores |
 
-> La règle des 80/20 est une heuristique : ici la concentration réelle est de 72/20. Le dashboard affiche
-> la valeur mesurée, pas la valeur attendue. Les données sont fictives et générées de façon déterministe.
+> La rÃ¨gle des 80/20 est une heuristique : ici la concentration rÃ©elle est de 72/20. Le dashboard affiche
+> la valeur mesurÃ©e, pas la valeur attendue. Les donnÃ©es sont fictives et gÃ©nÃ©rÃ©es de faÃ§on dÃ©terministe.
 
-## 🏗️ Architecture
+## ðŸ—ï¸ Architecture
 
 ```mermaid
 flowchart LR
     subgraph SRC[Sources]
-        A1[Générateur synthétique<br/>500 clients · 15k lignes · 24 mois]
-        A2[UCI Online Retail II<br/>téléchargement HTTP]
+        A1[GÃ©nÃ©rateur synthÃ©tique<br/>500 clients Â· 15k lignes Â· 24 mois]
+        A2[UCI Online Retail II<br/>tÃ©lÃ©chargement HTTP]
     end
-    subgraph ETL[etl-worker · Python 3.11]
+    subgraph ETL[etl-worker Â· Python 3.11]
         B1[generate_or_load_data.py<br/>acquisition + repli automatique]
-        B2[rfm_pareto_churn.py<br/>RFM · Pareto · RandomForest · actions]
-        B3[export_static_report.py<br/>Plotly → docs/index.html]
+        B2[rfm_pareto_churn.py<br/>RFM Â· Pareto Â· RandomForest Â· actions]
+        B3[export_static_report.py<br/>Plotly â†’ docs/index.html]
     end
-    subgraph PG[postgres · PostgreSQL 15]
+    subgraph PG[postgres Â· PostgreSQL 15]
         C1[(analytics.dim_clients<br/>fact_transactions)]
-        C2[(mart_rfm_pareto · mart_churn_alerts<br/>mart_recommandations_actions)]
+        C2[(mart_rfm_pareto Â· mart_churn_alerts<br/>mart_recommandations_actions)]
         C3[(metabase_app<br/>config Metabase)]
     end
     Q[[sql/metabase_queries/*.sql<br/>source unique des graphiques]]
     MB[metabase :3000]
-    MI[metabase-init<br/>setup_metabase.py · API REST]
+    MI[metabase-init<br/>setup_metabase.py Â· API REST]
     GH[GitHub Pages<br/>docs/index.html]
 
-    A2 -. échec réseau .-> A1
+    A2 -. Ã©chec rÃ©seau .-> A1
     A1 --> B1
     A2 --> B1
     B1 --> C1 --> B2 --> C2
@@ -91,192 +91,192 @@ flowchart LR
     MB <--> C3
 ```
 
-| Service | Rôle | Cycle de vie |
+| Service | RÃ´le | Cycle de vie |
 |---|---|---|
-| `postgres` | Entrepôt `atlas_dw` (schéma `analytics`) + base applicative `metabase_app` | permanent |
-| `etl-worker` | Acquisition → modélisation → rapport statique | s'exécute puis s'arrête |
-| `metabase` | BI (`metabase/metabase:latest`), configuration stockée dans PostgreSQL | permanent |
-| `metabase-init` | Crée l'admin, la connexion, les 12 questions et le dashboard via l'API | s'exécute puis s'arrête |
+| `postgres` | EntrepÃ´t `atlas_dw` (schÃ©ma `analytics`) + base applicative `metabase_app` | permanent |
+| `etl-worker` | Acquisition â†’ modÃ©lisation â†’ rapport statique | s'exÃ©cute puis s'arrÃªte |
+| `metabase` | BI (`metabase/metabase:latest`), configuration stockÃ©e dans PostgreSQL | permanent |
+| `metabase-init` | CrÃ©e l'admin, la connexion, les 12 questions et le dashboard via l'API | s'exÃ©cute puis s'arrÃªte |
 
-## 🚀 Démarrage rapide
+## ðŸš€ DÃ©marrage rapide
 
-Prérequis : Docker Desktop (ou Docker Engine + Compose v2), ~2 Go de RAM libre pour Metabase.
+PrÃ©requis : Docker Desktop (ou Docker Engine + Compose v2), ~2 Go de RAM libre pour Metabase.
 
 ```bash
 git clone https://github.com/richkombate/atlas-supply-rfm-pareto.git
 cd atlas-supply-rfm-pareto
-cp .env.example .env            # facultatif : toutes les variables ont une valeur par défaut
+cp .env.example .env            # facultatif : toutes les variables ont une valeur par dÃ©faut
 docker compose up -d --build
-docker compose logs -f metabase-init   # attendre « Dashboard créé » (2 à 4 min au premier lancement)
+docker compose logs -f metabase-init   # attendre Â« Dashboard crÃ©Ã© Â» (2 Ã  4 min au premier lancement)
 ```
 
-| Accès | URL | Identifiants |
+| AccÃ¨s | URL | Identifiants |
 |---|---|---|
 | Metabase | http://localhost:3000 | `admin@atlas-supply.local` / `AtlasSupply2026!` |
-| PostgreSQL | `localhost:5432` · base `atlas_dw` | `atlas` / `atlas_secret` |
-| Rapport statique | `docs/index.html` (ouvrir dans un navigateur) | — |
+| PostgreSQL | `localhost:5432` Â· base `atlas_dw` | `atlas` / `atlas_secret` |
+| Rapport statique | `docs/index.html` (ouvrir dans un navigateur) | â€” |
 
-Le dashboard est défini comme page d'accueil de Metabase ; un lien public en lecture seule est aussi affiché
+Le dashboard est dÃ©fini comme page d'accueil de Metabase ; un lien public en lecture seule est aussi affichÃ©
 dans les logs de `metabase-init`.
 
 ### Commandes utiles
 
 ```bash
 docker compose run --rm etl-worker                        # relancer tout le pipeline (idempotent)
-DATA_SOURCE=uci docker compose run --rm etl-worker        # données réelles UCI (repli auto si hors-ligne)
+DATA_SOURCE=uci docker compose run --rm etl-worker        # donnÃ©es rÃ©elles UCI (repli auto si hors-ligne)
 MB_FORCE_RECREATE=true docker compose run --rm metabase-init   # reconstruire questions + dashboard
-docker compose exec postgres psql -U atlas -d atlas_dw    # explorer l'entrepôt en SQL
-docker compose down          # arrêter (données et dashboard conservés)
+docker compose exec postgres psql -U atlas -d atlas_dw    # explorer l'entrepÃ´t en SQL
+docker compose down          # arrÃªter (donnÃ©es et dashboard conservÃ©s)
 docker compose down -v       # tout supprimer, y compris le volume PostgreSQL
 ```
 
-## 🗃️ Modèle de données (schéma `analytics`)
+## ðŸ—ƒï¸ ModÃ¨le de donnÃ©es (schÃ©ma `analytics`)
 
 | Table | Grain | Contenu principal |
 |---|---|---|
 | `dim_clients` | client | nom, type B2B/B2C, secteur, pays, ville, `commercial_attitre` |
 | `fact_transactions` | ligne de commande | `transaction_id`, `commande_id`, `client_id`, `date_commande`, `categorie_produit`, `quantite`, `chiffre_affaires`, `cout_revient`, `marge_brute`, `statut_paiement` |
 | `mart_rfm_pareto` | client | `recence_jours`, `frequence_commandes` (12 mois), `montant_ca_total`, `marge_totale`, `score_r/f/m`, `segment_rfm`, `rang_ca`, `ca_cumule`, `pct_ca_cumule`, `pct_clients_cumule`, `est_top_20_pareto`, `intervalle_moyen_jours`, `ratio_retard`, `probabilite_churn`, `raison_principale_churn`, `action_fidelisation_recommandee`, `priorite_action` |
-| `mart_churn_alerts` | client en alerte | niveau (Critique / Élevé / Modéré), `perte_ca_attendue` = CA 12 mois × probabilité |
-| `mart_recommandations_actions` | client | action, canal, priorité P1-P4, délai, objectif, CA en jeu, statut |
-| `mart_model_metrics` | métrique | AUC, précision moyenne, Brier, importance des variables |
-| `etl_run_log` | exécution | traçabilité des runs et de la source utilisée |
+| `mart_churn_alerts` | client en alerte | niveau (Critique / Ã‰levÃ© / ModÃ©rÃ©), `perte_ca_attendue` = CA 12 mois Ã— probabilitÃ© |
+| `mart_recommandations_actions` | client | action, canal, prioritÃ© P1-P4, dÃ©lai, objectif, CA en jeu, statut |
+| `mart_model_metrics` | mÃ©trique | AUC, prÃ©cision moyenne, Brier, importance des variables |
+| `etl_run_log` | exÃ©cution | traÃ§abilitÃ© des runs et de la source utilisÃ©e |
 
-Conventions : montants en euros `NUMERIC(14,2)`, transactions `Annulé` exclues de tous les indicateurs,
-date de référence = lendemain de la dernière commande observée (calculs reproductibles quel que soit le jour d'exécution).
-Les noms de colonnes sont sans accents (`commercial_attitre`) pour éviter les identifiants SQL entre guillemets.
+Conventions : montants en euros `NUMERIC(14,2)`, transactions `AnnulÃ©` exclues de tous les indicateurs,
+date de rÃ©fÃ©rence = lendemain de la derniÃ¨re commande observÃ©e (calculs reproductibles quel que soit le jour d'exÃ©cution).
+Les noms de colonnes sont sans accents (`commercial_attitre`) pour Ã©viter les identifiants SQL entre guillemets.
 
-## 🧠 Méthodologie
+## ðŸ§  MÃ©thodologie
 
 ### 1. Pareto / Lorenz
-Clients triés par CA décroissant ; `pct_ca_cumule` et `pct_clients_cumule` tracent la courbe de Lorenz.
-`est_top_20_pareto` marque les ⌈20 % × N⌉ premiers. La courbe de marge est calculée avec son propre tri
-(un gros compte en CA n'est pas forcément un gros compte en marge : remises volume, mix informatique à faible marge).
+Clients triÃ©s par CA dÃ©croissant ; `pct_ca_cumule` et `pct_clients_cumule` tracent la courbe de Lorenz.
+`est_top_20_pareto` marque les âŒˆ20 % Ã— NâŒ‰ premiers. La courbe de marge est calculÃ©e avec son propre tri
+(un gros compte en CA n'est pas forcÃ©ment un gros compte en marge : remises volume, mix informatique Ã  faible marge).
 
 ### 2. RFM
-- **R** = jours depuis la dernière commande · **F** = commandes sur 12 mois glissants · **M** = CA cumulé.
-- Scores 1-5 par **quintiles de rang** ; les ex-æquo sont départagés par un critère secondaire (évite les
-  quintiles vides quand beaucoup de clients ont la même fréquence).
+- **R** = jours depuis la derniÃ¨re commande Â· **F** = commandes sur 12 mois glissants Â· **M** = CA cumulÃ©.
+- Scores 1-5 par **quintiles de rang** ; les ex-Ã¦quo sont dÃ©partagÃ©s par un critÃ¨re secondaire (Ã©vite les
+  quintiles vides quand beaucoup de clients ont la mÃªme frÃ©quence).
 
-| Ordre | Segment | Règle |
+| Ordre | Segment | RÃ¨gle |
 |---|---|---|
-| 1 | Perdus | récence > 270 j, ou R = 1 et F = 1 |
-| 2 | Nouveaux | première commande il y a moins de 120 j |
-| 3 | Champions | R ≥ 4, F ≥ 4 et M ≥ 4 |
-| 4 | Clients Fidèles | R ≥ 3 et F ≥ 3 |
-| 5 | À risque de départ | R ≤ 2 et (F ≥ 3 ou M ≥ 4) — de bons clients devenus silencieux |
-| 6 | À fort potentiel | R ≥ 3 (récents mais encore peu fréquents) |
+| 1 | Perdus | rÃ©cence > 270 j, ou R = 1 et F = 1 |
+| 2 | Nouveaux | premiÃ¨re commande il y a moins de 120 j |
+| 3 | Champions | R â‰¥ 4, F â‰¥ 4 et M â‰¥ 4 |
+| 4 | Clients FidÃ¨les | R â‰¥ 3 et F â‰¥ 3 |
+| 5 | Ã€ risque de dÃ©part | R â‰¤ 2 et (F â‰¥ 3 ou M â‰¥ 4) â€” de bons clients devenus silencieux |
+| 6 | Ã€ fort potentiel | R â‰¥ 3 (rÃ©cents mais encore peu frÃ©quents) |
 | 7 | En hibernation | tous les autres |
 
 ### 3. Churn
-- **Rythme individuel** : `intervalle_moyen_jours` = délai moyen entre deux dates de commande ;
-  `ratio_retard = recence_jours / intervalle_moyen_jours` (alerte si > 1,5). Clients à une seule commande :
-  médiane globale (`intervalle_estime = TRUE`).
-- **Modèle** : `RandomForestClassifier` (400 arbres, profondeur 7) entraîné sur **4 instantanés historiques**
-  (J-90, J-180, J-270, J-360) : variables calculées à la date T, cible = *aucune commande entre T et T + 90 j*.
-  16 variables : récence, ancienneté, commandes 90/180/365 j, CA 12 mois, panier, variations de fréquence et
-  de panier (6 derniers mois vs 6 précédents), rythme, ratio de retard, taux de marge, nb de catégories,
-  taux d'impayés, B2B.
-- **Validation temporelle** sans fuite : apprentissage sur les instantanés anciens, test sur le plus récent.
-  Le modèle final est ré-entraîné sur tous les instantanés puis appliqué à la date de référence.
-- **Raison principale** = signal métier le plus sévère, normalisé par son seuil :
-  « Délai inter-commande dépassé » (ratio > 1,5), « Baisse de fréquence > 40% », « Baisse du panier moyen > 25% »,
-  « Incidents de paiement récurrents » (> 10 % d'impayés). Si aucun seuil n'est franchi mais que la
-  probabilité dépasse 50 % : « Signaux faibles combinés (modèle) ».
+- **Rythme individuel** : `intervalle_moyen_jours` = dÃ©lai moyen entre deux dates de commande ;
+  `ratio_retard = recence_jours / intervalle_moyen_jours` (alerte si > 1,5). Clients Ã  une seule commande :
+  mÃ©diane globale (`intervalle_estime = TRUE`).
+- **ModÃ¨le** : `RandomForestClassifier` (400 arbres, profondeur 7) entraÃ®nÃ© sur **4 instantanÃ©s historiques**
+  (J-90, J-180, J-270, J-360) : variables calculÃ©es Ã  la date T, cible = *aucune commande entre T et T + 90 j*.
+  16 variables : rÃ©cence, anciennetÃ©, commandes 90/180/365 j, CA 12 mois, panier, variations de frÃ©quence et
+  de panier (6 derniers mois vs 6 prÃ©cÃ©dents), rythme, ratio de retard, taux de marge, nb de catÃ©gories,
+  taux d'impayÃ©s, B2B.
+- **Validation temporelle** sans fuite : apprentissage sur les instantanÃ©s anciens, test sur le plus rÃ©cent.
+  Le modÃ¨le final est rÃ©-entraÃ®nÃ© sur tous les instantanÃ©s puis appliquÃ© Ã  la date de rÃ©fÃ©rence.
+- **Raison principale** = signal mÃ©tier le plus sÃ©vÃ¨re, normalisÃ© par son seuil :
+  Â« DÃ©lai inter-commande dÃ©passÃ© Â» (ratio > 1,5), Â« Baisse de frÃ©quence > 40% Â», Â« Baisse du panier moyen > 25% Â»,
+  Â« Incidents de paiement rÃ©currents Â» (> 10 % d'impayÃ©s). Si aucun seuil n'est franchi mais que la
+  probabilitÃ© dÃ©passe 50 % : Â« Signaux faibles combinÃ©s (modÃ¨le) Â».
 
-> Le modèle et le ratio de retard sont complémentaires : un client très régulier (une commande tous les 8 jours)
-> peut avoir un ratio de 2,5 après 3 semaines de silence tout en gardant une probabilité de churn à 90 jours
-> faible. Il apparaît alors en alerte « Modéré » avec une simple relance, pas en P1.
+> Le modÃ¨le et le ratio de retard sont complÃ©mentaires : un client trÃ¨s rÃ©gulier (une commande tous les 8 jours)
+> peut avoir un ratio de 2,5 aprÃ¨s 3 semaines de silence tout en gardant une probabilitÃ© de churn Ã  90 jours
+> faible. Il apparaÃ®t alors en alerte Â« ModÃ©rÃ© Â» avec une simple relance, pas en P1.
 
 ### 4. Plan d'action
 
-| Situation | Action | Priorité |
+| Situation | Action | PrioritÃ© |
 |---|---|---|
-| Probabilité ≥ 60 % et compte Top 20 % ou M ≥ 4 | Appel Account Manager + audit sous 48h | P1 |
-| En alerte, raison « panier » | Offre volume VIP (remise par paliers) | P2/P3 |
-| En alerte, raison « fréquence » | Campagne réactivation -10 % | P2/P3 |
-| En alerte, raison « impayés » | Point recouvrement + conditions de paiement adaptées | P2 |
-| En alerte, raison « délai » | Relance personnalisée + rappel de réassort | P2/P3 |
-| Perdus à forte valeur | Enquête de satisfaction + offre win-back -15 % | P2 |
-| Champions / Fidèles / Nouveaux / À fort potentiel | Programme VIP / cross-sell / onboarding / montée en gamme | P3 |
-| Perdus faible valeur, hibernation | Campagnes automatisées | P4 |
+| ProbabilitÃ© â‰¥ 60 % et compte Top 20 % ou M â‰¥ 4 | Appel Account Manager + audit sous 48h | P1 |
+| En alerte, raison Â« panier Â» | Offre volume VIP (remise par paliers) | P2/P3 |
+| En alerte, raison Â« frÃ©quence Â» | Campagne rÃ©activation -10 % | P2/P3 |
+| En alerte, raison Â« impayÃ©s Â» | Point recouvrement + conditions de paiement adaptÃ©es | P2 |
+| En alerte, raison Â« dÃ©lai Â» | Relance personnalisÃ©e + rappel de rÃ©assort | P2/P3 |
+| Perdus Ã  forte valeur | EnquÃªte de satisfaction + offre win-back -15 % | P2 |
+| Champions / FidÃ¨les / Nouveaux / Ã€ fort potentiel | Programme VIP / cross-sell / onboarding / montÃ©e en gamme | P3 |
+| Perdus faible valeur, hibernation | Campagnes automatisÃ©es | P4 |
 
-## 📊 Dashboard Metabase
+## ðŸ“Š Dashboard Metabase
 
-**« Atlas Supply — Pilotage Valeur Client, Pareto 80/20 & Rétention »** — filtres *Commercial* et *Segment*
-reliés aux cartes du bloc 4.
+**Â« Atlas Supply â€” Pilotage Valeur Client, Pareto 80/20 & RÃ©tention Â»** â€” filtres *Commercial* et *Segment*
+reliÃ©s aux cartes du bloc 4.
 
-| Bloc | Cartes | Requête |
+| Bloc | Cartes | RequÃªte |
 |---|---|---|
-| 1 · KPIs exécutifs | CA total, marge brute, part du CA du Top 20 %, nb de Champions, CA à risque | `01_kpis_executifs.sql` |
-| 2 · Pareto 80/20 | Courbe de Lorenz CA & marge · Top 15 des clients les plus rentables (CA vs marge) | `02_courbe_pareto.sql` |
-| 3 · Segmentation RFM | % clients vs % CA par segment (barres empilées) · matrice Récence × Fréquence · synthèse | `03_segmentation_rfm.sql` |
-| 4 · Radar anti-churn | Causes de décrochage · plan d'action filtrable par commercial et segment | `04_analyse_churn_raisons.sql`, `05_plan_action_commercial.sql` |
+| 1 Â· KPIs exÃ©cutifs | CA total, marge brute, part du CA du Top 20 %, nb de Champions, CA Ã  risque | `01_kpis_executifs.sql` |
+| 2 Â· Pareto 80/20 | Courbe de Lorenz CA & marge Â· Top 15 des clients les plus rentables (CA vs marge) | `02_courbe_pareto.sql` |
+| 3 Â· Segmentation RFM | % clients vs % CA par segment (barres empilÃ©es) Â· matrice RÃ©cence Ã— FrÃ©quence Â· synthÃ¨se | `03_segmentation_rfm.sql` |
+| 4 Â· Radar anti-churn | Causes de dÃ©crochage Â· plan d'action filtrable par commercial et segment | `04_analyse_churn_raisons.sql`, `05_plan_action_commercial.sql` |
 
-Chaque requête est précédée d'un en-tête `-- @card:` / `-- @title:` / `-- @display:`. Ces fichiers sont la
-**source unique** : `setup_metabase.py` en fait des questions Metabase, `export_static_report.py` les exécute
-pour le rapport statique. Les deux affichent donc les mêmes chiffres. Chaque bloc SQL peut aussi être collé
-tel quel dans l'éditeur SQL de Metabase (les clauses `[[ AND … {{commercial}} ]]` sont des filtres optionnels).
+Chaque requÃªte est prÃ©cÃ©dÃ©e d'un en-tÃªte `-- @card:` / `-- @title:` / `-- @display:`. Ces fichiers sont la
+**source unique** : `setup_metabase.py` en fait des questions Metabase, `export_static_report.py` les exÃ©cute
+pour le rapport statique. Les deux affichent donc les mÃªmes chiffres. Chaque bloc SQL peut aussi Ãªtre collÃ©
+tel quel dans l'Ã©diteur SQL de Metabase (les clauses `[[ AND â€¦ {{commercial}} ]]` sont des filtres optionnels).
 
-### Persistance & portabilité de la configuration Metabase
+### Persistance & portabilitÃ© de la configuration Metabase
 
 1. **Persistance** : Metabase stocke ses questions, dashboards et utilisateurs dans la base PostgreSQL
-   `metabase_app` (et non dans le fichier H2 embarqué), donc dans le volume `pg_data` : rien n'est perdu
-   au redémarrage.
-2. **Reproductibilité** : la sérialisation native de Metabase (export/import YAML) est réservée aux éditions
-   Pro/Enterprise. Le dashboard est donc **décrit en code** (`etl/setup_metabase.py` + `sql/metabase_queries/`)
-   et recréé par l'API REST sur toute instance vierge : un `git clone` suivi de `docker compose up` donne
-   exactement le même dashboard, versionné dans Git et revu en pull request comme le reste du code.
-3. Le script est **idempotent** (rien n'est recréé si le dashboard existe) ; `MB_FORCE_RECREATE=true`
-   archive l'ancienne collection et reconstruit tout après une modification des requêtes.
+   `metabase_app` (et non dans le fichier H2 embarquÃ©), donc dans le volume `pg_data` : rien n'est perdu
+   au redÃ©marrage.
+2. **ReproductibilitÃ©** : la sÃ©rialisation native de Metabase (export/import YAML) est rÃ©servÃ©e aux Ã©ditions
+   Pro/Enterprise. Le dashboard est donc **dÃ©crit en code** (`etl/setup_metabase.py` + `sql/metabase_queries/`)
+   et recrÃ©Ã© par l'API REST sur toute instance vierge : un `git clone` suivi de `docker compose up` donne
+   exactement le mÃªme dashboard, versionnÃ© dans Git et revu en pull request comme le reste du code.
+3. Le script est **idempotent** (rien n'est recrÃ©Ã© si le dashboard existe) ; `MB_FORCE_RECREATE=true`
+   archive l'ancienne collection et reconstruit tout aprÃ¨s une modification des requÃªtes.
 
-## 🌐 Publier la démo sur GitHub Pages
+## ðŸŒ Publier la dÃ©mo sur GitHub Pages
 
-`docs/index.html` est un fichier autonome (Plotly chargé depuis jsDelivr, données intégrées) régénéré à chaque
-exécution du pipeline. Il est **versionné** pour que GitHub Pages le serve.
+`docs/index.html` est un fichier autonome (Plotly chargÃ© depuis jsDelivr, donnÃ©es intÃ©grÃ©es) rÃ©gÃ©nÃ©rÃ© Ã  chaque
+exÃ©cution du pipeline. Il est **versionnÃ©** pour que GitHub Pages le serve.
 
-1. Pousser le dépôt sur GitHub (avec `docs/index.html` à jour : `docker compose run --rm etl-worker`).
-2. **Settings → Pages → Build and deployment** : *Source* = **Deploy from a branch**, *Branch* = `main`,
-   dossier = **`/docs`** → *Save*.
-3. Après 1 à 2 minutes, la démo est en ligne sur `https://richkombate.github.io/atlas-supply-rfm-pareto/`.
-4. Remplacer `VOTRE-COMPTE` dans ce README et renseigner `GITHUB_REPO_URL` dans `.env` pour afficher le lien
-   du dépôt dans l'en-tête du rapport.
+1. Pousser le dÃ©pÃ´t sur GitHub (avec `docs/index.html` Ã  jour : `docker compose run --rm etl-worker`).
+2. **Settings â†’ Pages â†’ Build and deployment** : *Source* = **Deploy from a branch**, *Branch* = `main`,
+   dossier = **`/docs`** â†’ *Save*.
+3. AprÃ¨s 1 Ã  2 minutes, la dÃ©mo est en ligne sur `https://richkombate.github.io/atlas-supply-rfm-pareto/`.
+4. Remplacer `richkombate` dans ce README et renseigner `GITHUB_REPO_URL` dans `.env` pour afficher le lien
+   du dÃ©pÃ´t dans l'en-tÃªte du rapport.
 
-Le fichier `docs/.nojekyll` désactive le traitement Jekyll (inutile ici).
+Le fichier `docs/.nojekyll` dÃ©sactive le traitement Jekyll (inutile ici).
 
-## 📁 Structure du dépôt
+## ðŸ“ Structure du dÃ©pÃ´t
 
 ```text
 atlas-supply-rfm-pareto/
-├── docker-compose.yml           # postgres, etl-worker, metabase, metabase-init
-├── .env.example                 # toutes les variables (valeurs par défaut intégrées au compose)
-├── .gitignore
-├── README.md
-├── etl/
-│   ├── Dockerfile               # Python 3.11-slim, utilisateur non-root
-│   ├── requirements.txt         # dépendances épinglées
-│   ├── db.py                    # connexion, exécution SQL, lecture des requêtes @card
-│   ├── generate_or_load_data.py # étape 1 : synthétique ou UCI (+ repli automatique)
-│   ├── rfm_pareto_churn.py      # étape 2 : RFM, Pareto, churn, diagnostic, actions
-│   ├── export_static_report.py  # étape 3 : docs/index.html (Plotly)
-│   └── setup_metabase.py        # provisioning Metabase par API
-├── sql/
-│   ├── 00_create_metabase_db.sql
-│   ├── init_schema.sql
-│   └── metabase_queries/
-│       ├── 01_kpis_executifs.sql
-│       ├── 02_courbe_pareto.sql
-│       ├── 03_segmentation_rfm.sql
-│       ├── 04_analyse_churn_raisons.sql
-│       └── 05_plan_action_commercial.sql
-├── data/                        # cache des téléchargements (ignoré par Git)
-└── docs/
-    ├── index.html               # rapport interactif publié par GitHub Pages
-    ├── .nojekyll
-    └── assets/                  # captures utilisées dans ce README
+â”œâ”€â”€ docker-compose.yml           # postgres, etl-worker, metabase, metabase-init
+â”œâ”€â”€ .env.example                 # toutes les variables (valeurs par dÃ©faut intÃ©grÃ©es au compose)
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ README.md
+â”œâ”€â”€ etl/
+â”‚   â”œâ”€â”€ Dockerfile               # Python 3.11-slim, utilisateur non-root
+â”‚   â”œâ”€â”€ requirements.txt         # dÃ©pendances Ã©pinglÃ©es
+â”‚   â”œâ”€â”€ db.py                    # connexion, exÃ©cution SQL, lecture des requÃªtes @card
+â”‚   â”œâ”€â”€ generate_or_load_data.py # Ã©tape 1 : synthÃ©tique ou UCI (+ repli automatique)
+â”‚   â”œâ”€â”€ rfm_pareto_churn.py      # Ã©tape 2 : RFM, Pareto, churn, diagnostic, actions
+â”‚   â”œâ”€â”€ export_static_report.py  # Ã©tape 3 : docs/index.html (Plotly)
+â”‚   â””â”€â”€ setup_metabase.py        # provisioning Metabase par API
+â”œâ”€â”€ sql/
+â”‚   â”œâ”€â”€ 00_create_metabase_db.sql
+â”‚   â”œâ”€â”€ init_schema.sql
+â”‚   â””â”€â”€ metabase_queries/
+â”‚       â”œâ”€â”€ 01_kpis_executifs.sql
+â”‚       â”œâ”€â”€ 02_courbe_pareto.sql
+â”‚       â”œâ”€â”€ 03_segmentation_rfm.sql
+â”‚       â”œâ”€â”€ 04_analyse_churn_raisons.sql
+â”‚       â””â”€â”€ 05_plan_action_commercial.sql
+â”œâ”€â”€ data/                        # cache des tÃ©lÃ©chargements (ignorÃ© par Git)
+â””â”€â”€ docs/
+    â”œâ”€â”€ index.html               # rapport interactif publiÃ© par GitHub Pages
+    â”œâ”€â”€ .nojekyll
+    â””â”€â”€ assets/                  # captures utilisÃ©es dans ce README
 ```
 
-## 🛠️ Exécution sans Docker (développement)
+## ðŸ› ï¸ ExÃ©cution sans Docker (dÃ©veloppement)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -284,25 +284,26 @@ pip install -r etl/requirements.txt
 export POSTGRES_HOST=localhost POSTGRES_PORT=5432 POSTGRES_USER=atlas POSTGRES_PASSWORD=atlas_secret POSTGRES_DB=atlas_dw
 cd etl
 python generate_or_load_data.py && python rfm_pareto_churn.py && python export_static_report.py
-python setup_metabase.py --dry-run   # inspecter les payloads envoyés à Metabase
+python setup_metabase.py --dry-run   # inspecter les payloads envoyÃ©s Ã  Metabase
 ```
 
-## 🧯 Dépannage
+## ðŸ§¯ DÃ©pannage
 
-| Symptôme | Cause probable / solution |
+| SymptÃ´me | Cause probable / solution |
 |---|---|
 | `port is already allocated` sur 5432 ou 3000 | Changer `POSTGRES_EXPOSED_PORT` ou `METABASE_PORT` dans `.env` |
-| `metabase-init` attend longtemps | Premier démarrage de Metabase (migrations) : 2 à 4 min, suivre `docker compose logs -f metabase` |
-| `Permission denied` sur `docs/index.html` (Linux) | Le conteneur écrit avec l'UID 1000 : `sudo chown -R $(id -u):$(id -g) docs` ou `chmod o+w docs` |
-| Le dashboard ne reflète pas une requête modifiée | `MB_FORCE_RECREATE=true docker compose run --rm metabase-init` |
-| Mot de passe admin oublié / repartir de zéro | `docker compose down -v && docker compose up -d --build` |
-| Évolution d'API d'une future version de Metabase | Épingler `METABASE_VERSION` dans `.env` (ex. une version `v0.5x` testée) |
+| `metabase-init` attend longtemps | Premier dÃ©marrage de Metabase (migrations) : 2 Ã  4 min, suivre `docker compose logs -f metabase` |
+| `Permission denied` sur `docs/index.html` (Linux) | Le conteneur Ã©crit avec l'UID 1000 : `sudo chown -R $(id -u):$(id -g) docs` ou `chmod o+w docs` |
+| Le dashboard ne reflÃ¨te pas une requÃªte modifiÃ©e | `MB_FORCE_RECREATE=true docker compose run --rm metabase-init` |
+| Mot de passe admin oubliÃ© / repartir de zÃ©ro | `docker compose down -v && docker compose up -d --build` |
+| Ã‰volution d'API d'une future version de Metabase | Ã‰pingler `METABASE_VERSION` dans `.env` (ex. une version `v0.5x` testÃ©e) |
 
-## 🔭 Limites & pistes d'évolution
+## ðŸ”­ Limites & pistes d'Ã©volution
 
-- Les coûts de revient et les attributs clients du jeu UCI sont simulés (non fournis par la source).
-- Le modèle prédit l'absence de commande à 90 jours, pas l'attrition contractuelle : adapter l'horizon au cycle
-  d'achat de chaque activité (`CHURN_HORIZON_DAYS`).
+- Les coÃ»ts de revient et les attributs clients du jeu UCI sont simulÃ©s (non fournis par la source).
+- Le modÃ¨le prÃ©dit l'absence de commande Ã  90 jours, pas l'attrition contractuelle : adapter l'horizon au cycle
+  d'achat de chaque activitÃ© (`CHURN_HORIZON_DAYS`).
 - Pistes : orchestration (Airflow / Dagster), transformations SQL en dbt avec tests, calibration isotonique des
-  probabilités, CLV (BG/NBD + Gamma-Gamma), suivi de l'efficacité des actions (`statut_action`) et tests A/B
-  sur les campagnes de réactivation, CI GitHub Actions régénérant `docs/index.html` à chaque push.
+  probabilitÃ©s, CLV (BG/NBD + Gamma-Gamma), suivi de l'efficacitÃ© des actions (`statut_action`) et tests A/B
+  sur les campagnes de rÃ©activation, CI GitHub Actions rÃ©gÃ©nÃ©rant `docs/index.html` Ã  chaque push.
+
