@@ -1,6 +1,6 @@
 <div align="center">
 
-# Atlas Supply â€” Pilotage Valeur Client, Pareto 80/20 & Rétention
+# Atlas Supply — Pilotage Valeur Client, Pareto 80/20 & Rétention
 
 **Segmentation RFM · Analyse Pareto / Lorenz · Prédiction du churn · Plan d'action commercial**
 
@@ -20,9 +20,9 @@
 
 ---
 
-## ðŸŽ¯ Contexte
+## 🎯 Contexte
 
-**Atlas Supply** est un distributeur fictif B2B/B2C (fournitures, informatique, EPI, emballageâ€¦) présent en
+**Atlas Supply** est un distributeur fictif B2B/B2C (fournitures, informatique, EPI, emballage…) présent en
 Europe et en Afrique de l'Ouest. La direction pose trois questions :
 
 | # | Question stratégique | Réponse apportée |
@@ -35,24 +35,24 @@ Le projet est livré sous deux formes :
 
 - **Stack locale complète** (`docker compose up`) : PostgreSQL + pipeline Python + **Metabase avec dashboard
   déjÃ  construit** (provisionné par API au premier démarrage).
-- **Démo statique** (`docs/index.html`) : les mêmes graphiques en Plotly, publiés par **GitHub Pages** â€”
+- **Démo statique** (`docs/index.html`) : les mêmes graphiques en Plotly, publiés par **GitHub Pages** —
   consultables par n'importe qui, sans Docker.
 
-## ðŸ‘€ Aperçu
+## 👀 Aperçu
 
-![Aperçu du rapport â€” KPIs et analyse Pareto](docs/assets/apercu_kpis_pareto.png)
-![Aperçu du rapport â€” segmentation RFM](docs/assets/apercu_rfm.png)
+![Aperçu du rapport — KPIs et analyse Pareto](docs/assets/apercu_kpis_pareto.png)
+![Aperçu du rapport — segmentation RFM](docs/assets/apercu_rfm.png)
 
-## ðŸ“Œ Résultats clés (jeu synthétique par défaut, seed 42)
+## 📌 Résultats clés (jeu synthétique par défaut, seed 42)
 
 | Indicateur | Valeur |
 |---|---|
 | CA total / marge brute (24 mois) | **10,27 Mâ‚¬** / **2,28 Mâ‚¬** (22,2 %) |
 | Part du CA réalisée par le Top 20 % des clients | **72,2 %** (68,1 % de la marge) |
-| Clients *Champions* | **116** sur 500 â€” 64 % du CA |
+| Clients *Champions* | **116** sur 500 — 64 % du CA |
 | CA Ã  risque (clients *À risque de départ*, score M â‰¥ 3, CA 12 mois) | **513 kâ‚¬** sur 43 comptes |
 | Clients en alerte churn | **124**, dont 37 critiques et 9 actions P1 « appel sous 48 h » |
-| Modèle de churn â€” validation temporelle | **AUC 0,88** · précision moyenne 0,75 · 84 % de vrais churners dans le top 10 % des scores |
+| Modèle de churn — validation temporelle | **AUC 0,88** · précision moyenne 0,75 · 84 % de vrais churners dans le top 10 % des scores |
 
 > La règle des 80/20 est une heuristique : ici la concentration réelle est de 72/20. Le dashboard affiche
 > la valeur mesurée, pas la valeur attendue. Les données sont fictives et générées de façon déterministe.
@@ -98,7 +98,7 @@ flowchart LR
 | `metabase` | BI (`metabase/metabase:latest`), configuration stockée dans PostgreSQL | permanent |
 | `metabase-init` | Crée l'admin, la connexion, les 12 questions et le dashboard via l'API | s'exécute puis s'arrête |
 
-## ðŸš€ Démarrage rapide
+## 🚀 Démarrage rapide
 
 Prérequis : Docker Desktop (ou Docker Engine + Compose v2), ~2 Go de RAM libre pour Metabase.
 
@@ -114,7 +114,7 @@ docker compose logs -f metabase-init   # attendre « Dashboard créé » (2 Ã 
 |---|---|---|
 | Metabase | http://localhost:3000 | `admin@atlas-supply.local` / `AtlasSupply2026!` |
 | PostgreSQL | `localhost:5432` · base `atlas_dw` | `atlas` / `atlas_secret` |
-| Rapport statique | `docs/index.html` (ouvrir dans un navigateur) | â€” |
+| Rapport statique | `docs/index.html` (ouvrir dans un navigateur) | — |
 
 Le dashboard est défini comme page d'accueil de Metabase ; un lien public en lecture seule est aussi affiché
 dans les logs de `metabase-init`.
@@ -146,7 +146,7 @@ Conventions : montants en euros `NUMERIC(14,2)`, transactions `Annulé` exclues 
 date de référence = lendemain de la dernière commande observée (calculs reproductibles quel que soit le jour d'exécution).
 Les noms de colonnes sont sans accents (`commercial_attitre`) pour éviter les identifiants SQL entre guillemets.
 
-## ðŸ§  Méthodologie
+## 🧠  Méthodologie
 
 ### 1. Pareto / Lorenz
 Clients triés par CA décroissant ; `pct_ca_cumule` et `pct_clients_cumule` tracent la courbe de Lorenz.
@@ -164,7 +164,7 @@ Clients triés par CA décroissant ; `pct_ca_cumule` et `pct_clients_cumule` tra
 | 2 | Nouveaux | première commande il y a moins de 120 j |
 | 3 | Champions | R â‰¥ 4, F â‰¥ 4 et M â‰¥ 4 |
 | 4 | Clients Fidèles | R â‰¥ 3 et F â‰¥ 3 |
-| 5 | À risque de départ | R â‰¤ 2 et (F â‰¥ 3 ou M â‰¥ 4) â€” de bons clients devenus silencieux |
+| 5 | À risque de départ | R â‰¤ 2 et (F â‰¥ 3 ou M â‰¥ 4) — de bons clients devenus silencieux |
 | 6 | À fort potentiel | R â‰¥ 3 (récents mais encore peu fréquents) |
 | 7 | En hibernation | tous les autres |
 
@@ -201,9 +201,9 @@ Clients triés par CA décroissant ; `pct_ca_cumule` et `pct_clients_cumule` tra
 | Champions / Fidèles / Nouveaux / À fort potentiel | Programme VIP / cross-sell / onboarding / montée en gamme | P3 |
 | Perdus faible valeur, hibernation | Campagnes automatisées | P4 |
 
-## ðŸ“Š Dashboard Metabase
+## 📊 Dashboard Metabase
 
-**« Atlas Supply â€” Pilotage Valeur Client, Pareto 80/20 & Rétention »** â€” filtres *Commercial* et *Segment*
+**« Atlas Supply — Pilotage Valeur Client, Pareto 80/20 & Rétention »** — filtres *Commercial* et *Segment*
 reliés aux cartes du bloc 4.
 
 | Bloc | Cartes | Requête |
@@ -216,7 +216,7 @@ reliés aux cartes du bloc 4.
 Chaque requête est précédée d'un en-tête `-- @card:` / `-- @title:` / `-- @display:`. Ces fichiers sont la
 **source unique** : `setup_metabase.py` en fait des questions Metabase, `export_static_report.py` les exécute
 pour le rapport statique. Les deux affichent donc les mêmes chiffres. Chaque bloc SQL peut aussi être collé
-tel quel dans l'éditeur SQL de Metabase (les clauses `[[ AND â€¦ {{commercial}} ]]` sont des filtres optionnels).
+tel quel dans l'éditeur SQL de Metabase (les clauses `[[ AND … {{commercial}} ]]` sont des filtres optionnels).
 
 ### Persistance & portabilité de la configuration Metabase
 
@@ -230,7 +230,7 @@ tel quel dans l'éditeur SQL de Metabase (les clauses `[[ AND â€¦ {{commerci
 3. Le script est **idempotent** (rien n'est recréé si le dashboard existe) ; `MB_FORCE_RECREATE=true`
    archive l'ancienne collection et reconstruit tout après une modification des requêtes.
 
-## ðŸŒ Publier la démo sur GitHub Pages
+## 🌐 Publier la démo sur GitHub Pages
 
 `docs/index.html` est un fichier autonome (Plotly chargé depuis jsDelivr, données intégrées) régénéré Ã  chaque
 exécution du pipeline. Il est **versionné** pour que GitHub Pages le serve.
@@ -244,7 +244,7 @@ exécution du pipeline. Il est **versionné** pour que GitHub Pages le serve.
 
 Le fichier `docs/.nojekyll` désactive le traitement Jekyll (inutile ici).
 
-## ðŸ“ Structure du dépôt
+## 📁 Structure du dépôt
 
 ```text
 atlas-supply-rfm-pareto/
@@ -287,7 +287,7 @@ python generate_or_load_data.py && python rfm_pareto_churn.py && python export_s
 python setup_metabase.py --dry-run   # inspecter les payloads envoyés Ã  Metabase
 ```
 
-## ðŸ§¯ Dépannage
+## 🧠¯ Dépannage
 
 | Symptôme | Cause probable / solution |
 |---|---|
@@ -298,7 +298,7 @@ python setup_metabase.py --dry-run   # inspecter les payloads envoyés Ã  Meta
 | Mot de passe admin oublié / repartir de zéro | `docker compose down -v && docker compose up -d --build` |
 | Évolution d'API d'une future version de Metabase | Épingler `METABASE_VERSION` dans `.env` (ex. une version `v0.5x` testée) |
 
-## ðŸ”­ Limites & pistes d'évolution
+## 🔭­ Limites & pistes d'évolution
 
 - Les coûts de revient et les attributs clients du jeu UCI sont simulés (non fournis par la source).
 - Le modèle prédit l'absence de commande Ã  90 jours, pas l'attrition contractuelle : adapter l'horizon au cycle
