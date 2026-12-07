@@ -11,7 +11,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-RandomForest-F7931E?logo=scikitlearn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-GitHub%20Pages-3F4F75?logo=plotly&logoColor=white)
 
-[**â–¶ Voir le tableau de bord en ligne**](https://richkombate.github.io/atlas-supply-rfm-pareto/) ·
+[**▶ Voir le tableau de bord en ligne**](https://richkombate.github.io/atlas-supply-rfm-pareto/) ·
 [Démarrage en 1 commande](#-démarrage-rapide) ·
 [Méthodologie](#-méthodologie) ·
 [Publier sur GitHub Pages](#-publier-la-démo-sur-github-pages)
